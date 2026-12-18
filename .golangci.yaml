@@ -1,0 +1,40 @@
+version: "2"
+
+run:
+  timeout: 5m
+  modules-download-mode: readonly
+
+linters:
+  default: standard # Базовый набор: errcheck, govet, ineffassign, staticcheck, unused
+  enable:
+    - bodyclose # Проверяет закрытие тела HTTP-ответов
+    - durationcheck # Находит ошибки умножения двух time.Duration
+    - errorlint # Правильная работа с обертками ошибок (errors.Is / errors.As)
+    - goconst # Выявляет повторяющиеся строки, которые стоит вынести в константы
+    - gocritic # Набор полезных проверок стиля и производительности
+    - gosec # Поиск уязвимостей безопасности
+    - misspell # Исправление опечаток в комментариях и строках
+    - nilerr # Ловит возврат nil при ненулевой ошибке
+    - prealloc # Подсказывает, где стоит заранее выделить память для слайсов
+    - revive # Быстрая и гибкая замена устаревшему golint
+
+  settings:
+    revive:
+      rules:
+        - name: exported
+          disabled: true # Отключает требование писать комментарии ко всем публичным методам (полезно для внутренних сервисов)
+
+  exclusions:
+    generated: lax # Не придирается к сгенерированному коду (protobuf, mocks и т.д.)
+    rules:
+      - path: _test\.go
+        linters:
+          - gosec
+          - goconst
+
+formatters:
+  enable:
+    - gofmt
+    - goimports # Автоматически сортирует импорты
+  exclusions:
+    generated: strict

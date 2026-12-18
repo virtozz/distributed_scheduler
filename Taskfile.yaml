@@ -1,0 +1,27 @@
+version: "3"
+
+tasks:
+  run:
+    desc: Запуск приложения
+    cmds:
+      - go run ./cmd/scheduler/main.go
+
+  test:
+    desc: Запуск всех тестов в проекте
+    cmds:
+      - go test ./...
+
+  lint:
+    desc: Комплексная проверка
+    cmds:
+      - golangci-lint run
+
+  migrate-up:
+    desc: Накат миграций
+    cmds:
+      - goose up
+
+  migrate-down:
+    desc: Откат миграции
+    cmds:
+      - goose down

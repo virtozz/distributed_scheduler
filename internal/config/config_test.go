@@ -1,0 +1,30 @@
+package config
+
+import (
+	"os"
+	"testing"
+)
+
+func TestLoad_DBNameFromYAML(t *testing.T) {
+	cfg, err := Load("config_test.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.Database.DBName != "from_file" {
+		t.Errorf("got %s, want %s", cfg.Database.DBName, "from_file")
+	}
+}
+
+func TestLoad_EnvOverrideYAML(t *testing.T) {
+	want := "test"
+	os.Setenv("DATABASE_NAME", want)
+
+	cfg, err := Load("config_test.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if cfg.Database.DBName != want {
+		t.Errorf("got %s, want %s", cfg.Database.DBName, want)
+	}
+}
