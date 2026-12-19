@@ -1,6 +1,8 @@
-module me/distributed_scheldure
+module github.com/virtozz/distributed-scheduler
 
 go 1.27.2
+
+require gopkg.in/yaml.v3 v3.0.1
 
 require (
 	cel.dev/expr v0.26.0 // indirect
@@ -124,7 +126,6 @@ require (
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261118221215-c8830f628b3f // indirect
 	google.golang.org/grpc v1.85.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
-	gopkg.in/yaml.v3 v3.0.1 // indirect
 	mvdan.cc/sh/v3 v3.15.0 // indirect
 )
 

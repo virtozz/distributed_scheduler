@@ -1,12 +1,14 @@
-package config
+package config_test
 
 import (
 	"os"
 	"testing"
+
+	"github.com/virtozz/distributed-scheduler/internal/config"
 )
 
 func TestLoad_DBNameFromYAML(t *testing.T) {
-	cfg, err := Load("config_test.yaml")
+	cfg, err := config.Load("config_test.yaml")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -22,7 +24,7 @@ func TestLoad_EnvOverrideYAML(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	cfg, err := Load("config_test.yaml")
+	cfg, err := config.Load("config_test.yaml")
 	if err != nil {
 		t.Fatal(err)
 	}

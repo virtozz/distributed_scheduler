@@ -6,12 +6,13 @@ import (
 	"flag"
 	"fmt"
 	"log/slog"
-	"me/distributed_scheldure/internal/config"
 	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
 	"time"
+
+	"github.com/virtozz/distributed-scheduler/internal/config"
 )
 
 func main() {
