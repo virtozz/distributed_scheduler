@@ -54,8 +54,11 @@ func initLogger(appEnv string) *slog.Logger {
 
 func createServer(c config.ServerConfig) *http.Server {
 	return &http.Server{
-		Addr:        fmt.Sprintf(":%d", c.Port),
-		ReadTimeout: time.Duration(c.ReadTimeoutSec) * time.Second,
+		Addr:              fmt.Sprintf(":%d", c.Port),
+		ReadTimeout:       time.Duration(c.ReadTimeoutSec) * time.Second,
+		ReadHeaderTimeout: time.Duration(c.ReadHeaderTimeoutSec) * time.Second,
+		WriteTimeout:      time.Duration(c.WriteTimeoutSec) * time.Second,
+		IdleTimeout:       time.Duration(c.IdleTimeoutSec) * time.Second,
 	}
 }
 

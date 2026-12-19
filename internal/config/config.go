@@ -27,6 +27,8 @@ type ServerConfig struct {
 	Port                 int `yaml:"port"`
 	ReadTimeoutSec       int `yaml:"read_timeout_sec"`
 	ReadHeaderTimeoutSec int `yaml:"read_header_timeout_sec"`
+	WriteTimeoutSec      int `yaml:"write_timeout_sec"`
+	IdleTimeoutSec       int `yaml:"idle_timeout_sec"`
 }
 
 type Config struct {
@@ -45,6 +47,8 @@ func Load(path string) (*Config, error) {
 		Port:                 8080,
 		ReadTimeoutSec:       15,
 		ReadHeaderTimeoutSec: 5,
+		WriteTimeoutSec:      60,
+		IdleTimeoutSec:       180,
 	}
 
 	dbCfg := DatabaseConfig{
@@ -114,6 +118,10 @@ func applyEnv(cfg *Config) error {
 		return err
 	}
 
+	if err := loadIntFromEnv("SERVER_IDLE_TIMEOUT_SEC", &cfg.Server.IdleTimeoutSec); err != nil {
+		return err
+	}
+
 	return nil
 }
 
@@ -132,6 +140,14 @@ func validate(c *Config) error {
 
 	if c.Server.ReadHeaderTimeoutSec < 1 {
 		return fmt.Errorf("server read header timeout must be positive. current value %d", c.Server.ReadHeaderTimeoutSec)
+	}
+
+	if c.Server.WriteTimeoutSec < 1 {
+		return fmt.Errorf("server write timeout must be positive. current value %d", c.Server.WriteTimeoutSec)
+	}
+
+	if c.Server.IdleTimeoutSec < 1 {
+		return fmt.Errorf("server idle timeout must be positive. current value %d", c.Server.IdleTimeoutSec)
 	}
 
 	if c.Database.Port < 1 || c.Database.Port > 65535 {

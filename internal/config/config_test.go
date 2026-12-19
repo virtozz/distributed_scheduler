@@ -17,7 +17,10 @@ func TestLoad_DBNameFromYAML(t *testing.T) {
 
 func TestLoad_EnvOverrideYAML(t *testing.T) {
 	want := "test"
-	os.Setenv("DATABASE_NAME", want)
+	err := os.Setenv("DATABASE_NAME", want)
+	if err != nil {
+		t.Fatal(err)
+	}
 
 	cfg, err := Load("config_test.yaml")
 	if err != nil {
