@@ -1,2 +1,3 @@
-volumes/postgresql/data/*
+.env
+
 volumes/redis/*
