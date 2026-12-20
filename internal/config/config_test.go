@@ -1,7 +1,6 @@
 package config_test
 
 import (
-	"os"
 	"testing"
 
 	"github.com/virtozz/distributed-scheduler/internal/config"
@@ -19,10 +18,7 @@ func TestLoad_DBNameFromYAML(t *testing.T) {
 
 func TestLoad_EnvOverrideYAML(t *testing.T) {
 	want := "test"
-	err := os.Setenv("DATABASE_NAME", want)
-	if err != nil {
-		t.Fatal(err)
-	}
+	t.Setenv("DATABASE_NAME", want)
 
 	cfg, err := config.Load("config_test.yaml")
 	if err != nil {
