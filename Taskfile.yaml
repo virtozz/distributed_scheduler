@@ -1,15 +1,31 @@
 version: "3"
+dotenv: [".env"]
 
 tasks:
   run:
     desc: Запуск приложения
     cmds:
-      - go run ./cmd/scheduler/main.go
+      - go run ./cmd/scheduler
+
+  build:
+    desc: Сборка приложения
+    cmds:
+      - go build -o bin/scheduler.exe ./cmd/scheduler
+
+  vet:
+    desc: Проверка кода
+    cmds:
+      - go vet ./...
 
   test:
     desc: Запуск всех тестов в проекте
     cmds:
       - go test ./...
+
+  test-race:
+    desc: Запуск тестов с проверкой race conditions
+    cmds:
+      - go test -race ./...
 
   lint:
     desc: Комплексная проверка
@@ -25,3 +41,21 @@ tasks:
     desc: Откат миграции
     cmds:
       - goose down
+
+  migrate-status:
+    desc: Статус миграции
+    cmds:
+      - goose status
+
+  podman-up:
+    desc: Запуск необходимых контейнеров для запуска приложения
+    cmds:
+      - podman compose up -d --wait
+
+  podman-down:
+    desc: Остановка контейнеров
+    cmds:
+      - podman compose down
+
+  demo:
+    desc: TBA
