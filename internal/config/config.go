@@ -68,6 +68,7 @@ func Load(path string) (*Config, error) {
 	}
 
 	if path != "" {
+		//nolint:gosec // путь к конфигу задает доверенный пользователь
 		data, err := os.ReadFile(path)
 		if err != nil {
 			return nil, fmt.Errorf("read config %s: %w", path, err)
