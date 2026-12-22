@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/virtozz/distributed-scheduler/internal/config"
+	"github.com/virtozz/distributed-scheduler/internal/repository/postgres"
 )
 
 func main() {
@@ -28,9 +29,21 @@ func main() {
 	logger := initLogger(cfg.App.Env)
 	slog.SetDefault(logger)
 
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	pool, err := postgres.NewPool(ctx, cfg.Database)
+	if err != nil {
+		slog.Error("database start error", "error", err)
+		os.Exit(1)
+	}
+	defer pool.Close()
+	slog.Info("connected to postgres")
+
 	srv := createServer(cfg.Server)
 	if err := runServer(srv); err != nil {
 		slog.Error("server start error", "error", err)
+		pool.Close()
 		os.Exit(1)
 	}
 }
